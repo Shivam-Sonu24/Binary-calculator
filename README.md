@@ -1,66 +1,80 @@
-# Binary-calculator
-<br>
-A simple and modern binary calculator built using HTML, CSS, and JavaScript.
-It allows users to perform basic arithmetic operations (+, -, ×, ÷) using binary numbers, with features like history tracking and a backspace button.
+# 🔢 Binary Calculator
 
-🔧 Features
-✅ Binary input buttons: 0 and 1
+A simple, interactive, and user-friendly **Binary Calculator** built using HTML, CSS, and JavaScript.
 
-➕ Basic operations: +, -, ×, ÷
+This project allows users to perform basic mathematical operations using binary numbers (0s and 1s). It is one of my beginner-level web development projects, created to improve my programming skills and understand how JavaScript works in real applications.
 
-🧮 Binary to decimal processing and vice versa
+## ✨ Features
 
-📜 Scrollable history panel to track calculations
+- 🔢 **Binary Input:** Enter binary numbers using 0 and 1.
+- ➕ **Addition:** Add two binary numbers.
+- ➖ **Subtraction:** Subtract binary numbers.
+- ✖️ **Multiplication:** Multiply binary numbers.
+- ➗ **Division:** Divide binary numbers.
+- ⌫ **Backspace:** Remove the last entered digit.
+- 🧹 **Clear Button:** Reset the current calculation.
+- ⌨️ **Keyboard Support:** Use your keyboard to enter numbers and perform calculations.
+- 📱 **Responsive Design:** Simple and user-friendly interface.
 
-⌫ Remove/Backspace button to delete last digit
+## 🛠️ Technologies Used
 
-🧼 Clear (C) button to reset the current input
+- **HTML5:** Structure of the calculator.
+- **CSS3:** Styling and user interface.
+- **JavaScript:** Calculator logic and mathematical operations.
 
-💻 Responsive and modern UI (mobile-friendly)
+## 📂 Project Structure
 
-📁 Project Structure
-php
-कॉपी करें
-बदलें
-binary-calculator/
+```text
+Binary-calculator/
 │
-├── index.html      # HTML structure
-├── style.css       # All UI styling
-├── script.js       # Calculator logic
-└── README.md       # Project documentation
-🚀 How to Use
-Clone or download this repository.
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-Open index.html in any modern browser.
+## 🚀 How to Run
 
-Start clicking on binary digits (0, 1) and operations.
+1. Clone this repository:
 
-Press = to evaluate, C to clear, and ⌫ to delete a digit.
+   ```bash
+   git clone https://github.com/Shivam-Sonu24/Binary-calculator.git
+   ```
 
-Scroll through the History to view previous results.
+2. Open the downloaded project folder.
+3. Open `index.html` in your web browser.
+4. Start performing calculations using binary numbers!
 
-🖼 Demo
-Coming soon! (You can host it on GitHub Pages or Netlify and add the link here.)
+## 🎯 Learning Objectives
 
-📦 Tech Stack
-HTML5
+Through this project, I explored:
 
-CSS3
+- The basics of HTML, CSS, and JavaScript.
+- Binary number representation.
+- JavaScript functions and event handling.
+- DOM manipulation.
+- Performing arithmetic operations.
+- Handling keyboard inputs.
 
-Vanilla JavaScript
+## 🔮 Future Improvements
 
-✨ Future Enhancements (Ideas)
-Dark/Light mode toggle
+I would like to improve this project by adding:
 
-Keyboard input support
+- Dark and light themes.
+- Improved calculation history.
+- Copy result functionality.
+- More advanced calculator features.
 
-Local storage for saving history after page reload
+## 👨‍💻 About the Developer
 
-Copy result to clipboard
+Hi! I'm **Shivam Sonu**, a student and beginner programmer interested in computer science, web development, and technology.
 
-Sound/vibration on button press
+This is one of my learning projects, and I believe every project is an opportunity to learn something new, solve problems, and improve my coding skills.
 
-📄 License
-This project is open source and free to use.
-<br>
-<b>Developer - Shivam Sonu</b>
+I'm continuously learning and working on new ideas.
+
+**Thanks for visiting my repository! ⭐**
+
+---
+
+*Made with curiosity and code by Shivam Sonu.*
