@@ -1,27 +1,379 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Binary Calculator</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Advanced Binary Calculator & Number System Toolkit with BigInt precision, programmer bitwise tools, multi-base converter, ASCII/Text tools, and interactive learning." />
+  <title>Advanced Binary Calculator — Number System Toolkit</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
-    <div id="main">
-        <div id="result"></div>
-        <div class="buttons">
-            <div id="btn1" class="button">1</div>
-            <div id="btn0" class="button">0</div>
-            <div id="btnAdd" class="Sbutton">+</div>
-            <div id="btnSub" class="Sbutton">-</div>
-            <div id="btnMul" class="Sbutton">×</div>
-            <div id="btnDiv" class="Sbutton">÷</div>
-            <div id="btnEq" class="Sbutton">=</div>
-            <div id="btnDel" class="Cbutton">⌫</div>
-            <div id="btnClr" class="Cbutton">C</div>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="app-header glass">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">01</div>
+        <div>
+          <h1>Binary Calculator <span class="badge-pro">PRO</span></h1>
+          <p class="subtitle">Advanced Number System Toolkit</p>
         </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnHistoryToggle" class="icon-btn" type="button" title="Toggle History" aria-label="Toggle Calculation History">
+          <span>History</span>
+          <span id="historyCount" class="pill-count">0</span>
+        </button>
+        <button id="btnThemeToggle" class="icon-btn" type="button" title="Toggle Theme (Dark/Light)" aria-label="Toggle Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="btnSettingsOpen" class="icon-btn" type="button" title="Settings & Help" aria-label="Open Settings">
+          <span>⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs glass" role="tablist" aria-label="Calculator Modes">
+      <button id="tab-standard" class="tab-btn active" role="tab" aria-selected="true" aria-controls="mode-standard" data-mode="standard">Standard</button>
+      <button id="tab-programmer" class="tab-btn" role="tab" aria-selected="false" aria-controls="mode-programmer" data-mode="programmer">Programmer</button>
+      <button id="tab-converter" class="tab-btn" role="tab" aria-selected="false" aria-controls="mode-converter" data-mode="converter">Converter</button>
+      <button id="tab-tools" class="tab-btn" role="tab" aria-selected="false" aria-controls="mode-tools" data-mode="tools">ASCII &amp; Tools</button>
+      <button id="tab-learn" class="tab-btn" role="tab" aria-selected="false" aria-controls="mode-learn" data-mode="learn">Learn</button>
+    </nav>
+
+    <div class="workspace">
+      <main class="main-panel">
+        <!-- Mode A: Standard -->
+        <section id="mode-standard" class="mode-section active glass" role="tabpanel" aria-labelledby="tab-standard">
+          <div class="display-card">
+            <div class="display-meta">
+              <span id="stdModeTag" class="meta-tag">BASE 2 · BIGINT</span>
+              <div class="display-tools">
+                <button id="btnUndo" class="mini-btn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+                <button id="btnRedo" class="mini-btn" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+                <button id="btnPaste" class="mini-btn" type="button" title="Paste Binary" aria-label="Paste Binary">Paste</button>
+                <button id="btnCopyStd" class="mini-btn primary" type="button" title="Copy Result" aria-label="Copy Result">Copy</button>
+              </div>
+            </div>
+            <div id="stdExpr" class="expr-line" aria-live="polite"></div>
+            <div id="stdResult" class="result-line" aria-live="polite">0</div>
+            <div class="preview-bar">
+              <span>Preview: <strong id="stdLivePreview">0</strong></span>
+              <span>Dec: <strong id="stdDecPreview">0</strong></span>
+              <span>Hex: <strong id="stdHexPreview">0x0</strong></span>
+            </div>
+          </div>
+
+          <div class="keypad std-keypad">
+            <button class="key key-util" type="button" data-action="clear" title="Clear All (Esc)">C</button>
+            <button class="key key-util" type="button" data-action="paren" data-value="(">(</button>
+            <button class="key key-util" type="button" data-action="paren" data-value=")">)</button>
+            <button class="key key-del" type="button" data-action="backspace" title="Backspace">⌫</button>
+
+            <button class="key key-op" type="button" data-action="op" data-value="mod">MOD</button>
+            <button class="key key-op" type="button" data-action="ans" title="Insert Previous Answer">ANS</button>
+            <button class="key key-op" type="button" data-action="negate" title="Toggle Unary Negation">±</button>
+            <button class="key key-op" type="button" data-action="op" data-value="÷">÷</button>
+
+            <button class="key key-bin" type="button" data-action="digit" data-value="1">1</button>
+            <button class="key key-bin" type="button" data-action="digit" data-value="0">0</button>
+            <button class="key key-op" type="button" data-action="op" data-value="-">−</button>
+            <button class="key key-op" type="button" data-action="op" data-value="×">×</button>
+
+            <button class="key key-op span-2" type="button" data-action="op" data-value="+">+</button>
+            <button class="key key-eq span-2" type="button" data-action="equals" title="Evaluate (= or Enter)">=</button>
+          </div>
+
+          <details id="stdStepsBox" class="steps-box" open>
+            <summary>Step-by-Step Solution</summary>
+            <div id="stdStepsContent" class="steps-content">
+              Perform a binary calculation (e.g., <code>-(101 + 11) × 10</code>) to see the breakdown.
+            </div>
+          </details>
+        </section>
+
+        <!-- Mode B: Programmer -->
+        <section id="mode-programmer" class="mode-section glass" role="tabpanel" aria-labelledby="tab-programmer">
+          <div class="prog-controls">
+            <div class="control-group">
+              <label for="bitWidthSelect">Bit Width:</label>
+              <select id="bitWidthSelect" class="select-input">
+                <option value="8">8-bit</option>
+                <option value="16">16-bit</option>
+                <option value="32" selected>32-bit</option>
+                <option value="64">64-bit</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="signedModeSelect">Interpretation:</label>
+              <select id="signedModeSelect" class="select-input">
+                <option value="signed" selected>Signed (Two's Complement)</option>
+                <option value="unsigned">Unsigned</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="prog-inputs">
+            <div class="field-box">
+              <label for="progInputA">Operand A (Binary)</label>
+              <input id="progInputA" class="mono-input" type="text" value="10101100" placeholder="e.g. 1010" spellcheck="false" />
+            </div>
+            <div class="field-box">
+              <label for="progInputB">Operand B (Binary / Binary Shift Count)</label>
+              <input id="progInputB" class="mono-input" type="text" value="00111010" placeholder="e.g. 1100 or 10 (2)" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="bitwise-ops">
+            <button class="bit-op-btn active" type="button" data-bitop="AND">AND (&amp;)</button>
+            <button class="bit-op-btn" type="button" data-bitop="OR">OR (|)</button>
+            <button class="bit-op-btn" type="button" data-bitop="XOR">XOR (^)</button>
+            <button class="bit-op-btn" type="button" data-bitop="NOT">NOT (~A)</button>
+            <button class="bit-op-btn" type="button" data-bitop="SHL">A &lt;&lt; B</button>
+            <button class="bit-op-btn" type="button" data-bitop="SHR">A &gt;&gt; B</button>
+            <button class="bit-op-btn" type="button" data-bitop="USHR">A &gt;&gt;&gt; B</button>
+          </div>
+
+          <div class="display-card compact">
+            <div class="display-meta">
+              <span id="progOpLabel" class="meta-tag">SELECT AN OPERATION</span>
+              <button id="btnCopyProg" class="mini-btn primary" type="button">Copy Binary</button>
+            </div>
+            <div id="progResultBin" class="result-line mono-small">0</div>
+            <div class="multi-base-grid">
+              <div class="base-chip"><span>DEC</span><strong id="progDec">0</strong></div>
+              <div class="base-chip"><span>OCT</span><strong id="progOct">0</strong></div>
+              <div class="base-chip"><span>HEX</span><strong id="progHex">0x0</strong></div>
+            </div>
+          </div>
+
+          <div id="progSteps" class="steps-content card-inset">
+            Signed interpretation uses <strong>Two's Complement</strong> (MSB is the sign bit). Unsigned interpretation treats all bits as non-negative magnitude.
+          </div>
+        </section>
+
+        <!-- Mode C: Converter -->
+        <section id="mode-converter" class="mode-section glass" role="tabpanel" aria-labelledby="tab-converter">
+          <div class="section-intro">
+            <h2>Simultaneous Base Converter</h2>
+            <p>Type into any field below to convert instantly across Binary, Decimal, Octal, and Hexadecimal using arbitrary-precision <code>BigInt</code>.</p>
+          </div>
+
+          <div id="convError" class="error-banner" hidden></div>
+
+          <div class="converter-grid">
+            <div class="conv-card">
+              <div class="conv-head">
+                <label for="convBin">Binary (Base 2)</label>
+                <button class="mini-btn" data-copy-target="convBin" type="button">Copy</button>
+              </div>
+              <input id="convBin" class="mono-input" type="text" placeholder="e.g. 11010" spellcheck="false" />
+              <small>Allowed: 0, 1 (optional leading -)</small>
+            </div>
+
+            <div class="conv-card">
+              <div class="conv-head">
+                <label for="convDec">Decimal (Base 10)</label>
+                <button class="mini-btn" data-copy-target="convDec" type="button">Copy</button>
+              </div>
+              <input id="convDec" class="mono-input" type="text" placeholder="e.g. 26" spellcheck="false" />
+              <small>Allowed: 0–9 (optional leading -)</small>
+            </div>
+
+            <div class="conv-card">
+              <div class="conv-head">
+                <label for="convOct">Octal (Base 8)</label>
+                <button class="mini-btn" data-copy-target="convOct" type="button">Copy</button>
+              </div>
+              <input id="convOct" class="mono-input" type="text" placeholder="e.g. 32" spellcheck="false" />
+              <small>Allowed: 0–7 (optional leading -)</small>
+            </div>
+
+            <div class="conv-card">
+              <div class="conv-head">
+                <label for="convHex">Hexadecimal (Base 16)</label>
+                <button class="mini-btn" data-copy-target="convHex" type="button">Copy</button>
+              </div>
+              <input id="convHex" class="mono-input" type="text" placeholder="e.g. 1A" spellcheck="false" />
+              <small>Allowed: 0–9, A–F (optional leading -)</small>
+            </div>
+          </div>
+          <div class="conv-footer">
+            <button id="btnClearConv" class="icon-btn" type="button">Clear All Fields</button>
+          </div>
+        </section>
+
+        <!-- Mode D: ASCII & Tools -->
+        <section id="mode-tools" class="mode-section glass" role="tabpanel" aria-labelledby="tab-tools">
+          <div class="tools-grid">
+            <div class="tool-card">
+              <h3>Text / ASCII ↔ Binary</h3>
+              <label for="textToBinInput">Enter Text or Space-Separated Binary Bytes</label>
+              <textarea id="textToBinInput" class="mono-input textarea" rows="2" placeholder="Hello! or 01001000 01101001"></textarea>
+              <div class="btn-row">
+                <button id="btnTextToBin" class="mini-btn primary" type="button">Text → Binary</button>
+                <button id="btnBinToText" class="mini-btn" type="button">Binary → Text</button>
+                <button id="btnCopyTool" class="mini-btn" type="button">Copy Output</button>
+              </div>
+              <label for="binTextOutput">Result</label>
+              <textarea id="binTextOutput" class="mono-input textarea" rows="3" readonly placeholder="01001000 01100101 ..."></textarea>
+              <div id="toolError" class="error-banner" hidden></div>
+            </div>
+
+            <div class="tool-card">
+              <h3>Binary Grouping &amp; Bit Visualizer</h3>
+              <label for="vizInput">Enter Binary String</label>
+              <input id="vizInput" class="mono-input" type="text" value="10110110" spellcheck="false" />
+              <div class="stats-row">
+                <div class="stat-pill">Length: <strong id="vizLength">8</strong> bits</div>
+                <div class="stat-pill">4-bit: <strong id="vizGroup4">1011 0110</strong></div>
+                <div class="stat-pill">8-bit: <strong id="vizGroup8">10110110</strong></div>
+              </div>
+              <div id="bitVisualizer" class="bit-grid" aria-label="Bit position visualization"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mode E: Learn -->
+        <section id="mode-learn" class="mode-section glass" role="tabpanel" aria-labelledby="tab-learn">
+          <div class="section-intro">
+            <h2>Interactive Binary Learning Lab</h2>
+            <p>Click bits below to explore place values, truth tables, and step-by-step arithmetic concepts.</p>
+          </div>
+
+          <div class="learn-card">
+            <h3>1. Interactive 8-Bit Place Value Explorer</h3>
+            <p class="muted">Click any bit card to toggle between <code>0</code> and <code>1</code>.</p>
+            <div id="learnBitToggles" class="learn-bit-row"></div>
+            <div class="learn-summary">
+              Binary: <strong id="learnBinVal">00001010</strong> &nbsp;|&nbsp;
+              Decimal: <strong id="learnDecVal">10</strong> &nbsp;|&nbsp;
+              Formula: <code id="learnFormula">8 + 2 = 10</code>
+            </div>
+          </div>
+
+          <div class="learn-grid">
+            <article class="learn-card">
+              <h3>What is Binary &amp; Why Computers Use It</h3>
+              <p>Binary is a <strong>Base-2</strong> system using only <code>0</code> (OFF / low voltage) and <code>1</code> (ON / high voltage). Transistors switch reliably between two states, making binary immune to small electrical noise.</p>
+            </article>
+            <article class="learn-card">
+              <h3>Binary Addition Rules</h3>
+              <ul class="compact-list">
+                <li><code>0 + 0 = 0</code></li>
+                <li><code>0 + 1 = 1</code></li>
+                <li><code>1 + 0 = 1</code></li>
+                <li><code>1 + 1 = 10</code> (write <code>0</code>, carry <code>1</code>)</li>
+                <li><code>1 + 1 + 1 = 11</code> (write <code>1</code>, carry <code>1</code>)</li>
+              </ul>
+            </article>
+            <article class="learn-card">
+              <h3>Subtraction, Multiplication &amp; Division</h3>
+              <ul class="compact-list">
+                <li><strong>Subtraction:</strong> Borrow <code>2</code> (written <code>10₂</code>) when computing <code>0 − 1</code>. Example: <code>1000 − 1 = 111</code>.</li>
+                <li><strong>Multiplication:</strong> Shift and add. Example: <code>101 × 10 = 1010</code>.</li>
+                <li><strong>Division:</strong> Repeated subtraction/long division. Example: <code>1100 ÷ 10 = 110</code>.</li>
+              </ul>
+            </article>
+            <article class="learn-card">
+              <h3>Bitwise Logic Truth Table</h3>
+              <table class="mini-table">
+                <thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>~A</th></tr></thead>
+                <tbody>
+                  <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+                  <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+                  <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+                  <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <aside id="historyPanel" class="history-panel glass" aria-label="Calculation History">
+        <div class="history-head">
+          <h2>History</h2>
+          <div class="history-actions">
+            <button id="btnExportHistory" class="mini-btn" type="button" title="Export History as JSON">Export</button>
+            <button id="btnClearHistory" class="mini-btn danger" type="button" title="Clear All History">Clear</button>
+          </div>
+        </div>
+        <div id="historyList" class="history-list">
+          <p class="empty-msg">No calculations yet.</p>
+        </div>
+      </aside>
     </div>
-    <script src="script.js"></script>
+
+    <footer class="app-footer">
+      <p>Originally created by <strong>Shivam Sonu</strong> · Upgraded to Advanced Binary Calculator PRO</p>
+    </footer>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop" hidden>
+    <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Settings, Shortcuts &amp; About</h2>
+        <button id="btnSettingsClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <strong>Theme</strong>
+            <p class="muted">Switch between dark and light interfaces.</p>
+          </div>
+          <select id="settingsTheme" class="select-input">
+            <option value="dark">Dark (Default)</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Button Sound Effects</strong>
+            <p class="muted">Subtle audio feedback on key press (disabled by default).</p>
+          </div>
+          <label class="switch">
+            <input id="settingsSound" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Auto-Group Binary Output</strong>
+            <p class="muted">Display spaces every 4 bits in Standard result preview.</p>
+          </div>
+          <label class="switch">
+            <input id="settingsGroup" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <hr class="divider" />
+        <h3>Keyboard Shortcuts (Standard Mode)</h3>
+        <ul class="compact-list">
+          <li><code>0</code>, <code>1</code> — Enter binary digits</li>
+          <li><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> — Operators</li>
+          <li><code>(</code>, <code>)</code> — Parentheses</li>
+          <li><code>Enter</code> or <code>=</code> — Calculate</li>
+          <li><code>Backspace</code> — Delete last token</li>
+          <li><code>Esc</code> or <code>C</code> — Clear all</li>
+          <li><code>Ctrl+Z</code> / <code>Ctrl+Y</code> — Undo / Redo</li>
+        </ul>
+
+        <hr class="divider" />
+        <div class="modal-footer">
+          <button id="btnResetSettings" class="mini-btn danger" type="button">Reset All Settings</button>
+          <span class="muted">No external libraries · Safe BigInt Parser</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
